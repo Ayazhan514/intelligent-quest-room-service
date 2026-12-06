@@ -94,10 +94,13 @@
 
 Квест-бөлмелердің жұмысын автоматтандыруға арналған интеллектуалды веб-сервистің деректер қоры тоғыз негізгі кестеден тұрады: пайдаланушылар, квест-бөлмелер, уақыт кестесі, брондаулар, төлемдер, пікірлер, хабарландырулар, ұсынымдар және брондау тарихы.
 
-[ER диаграммасын көру (PNG)](https://github.com/Ayazhan514/intelligent-quest-room-service/blob/main/db/diagrams/05-er-diagram.png) ([image](https://github.com/Ayazhan514/intelligent-quest-room-service/raw/main/db/diagrams/05-er-diagram.png))
+**ER диаграммасы (PNG):**
 
-[Өңделетін 05-er-diagram.drawio файлы](https://github.com/Ayazhan514/intelligent-quest-room-service/blob/main/db/diagrams/05-er-diagram.drawio)
+![05-er-diagram ER диаграммасы](db/diagrams/05-er-diagram.png)
 
+[PNG файлын жеке ашу](db/diagrams/05-er-diagram.png)
+
+[Өңделетін 05-er-diagram.drawio файлы](db/diagrams/05-er-diagram.drawio)
 ## Репозиторий құрылымы
 
 ```text
