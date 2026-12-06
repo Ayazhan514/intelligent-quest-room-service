@@ -62,7 +62,7 @@
 
 Клиенттің, әкімшінің және қызметкердің жүйедегі негізгі әрекеттерін көрсетеді.
 
-![Қолдану жағдайларының диаграммасы](https://raw.githubusercontent.com/Ayazhan514/intelligent-quest-room-service/main/diagrams/01-usecase.png)
+![Қолдану жағдайларының диаграммасы](diagrams/01-usecase.png)
 
 [Өңделетін 01-usecase.drawio файлы](diagrams/01-usecase.drawio)
 
@@ -70,7 +70,7 @@
 
 Жүйенің негізгі сыныптарын, олардың атрибуттары мен операцияларын және сыныптар арасындағы байланыстарды сипаттайды.
 
-![Сыныптар диаграммасы](https://raw.githubusercontent.com/Ayazhan514/intelligent-quest-room-service/main/diagrams/02-class.png)
+![Сыныптар диаграммасы](diagrams/02-class.png)
 
 [Өңделетін 02-class.drawio файлы](diagrams/02-class.drawio)
 
@@ -78,17 +78,13 @@
 
 Жүйедегі негізгі үдерістің орындалу ретін, әрекеттерді және шешім қабылдау тармақтарын көрсетеді.
 
-![Әрекеттер диаграммасы](https://raw.githubusercontent.com/Ayazhan514/intelligent-quest-room-service/main/diagrams/03-activity.png)
-
-[Өңделетін 03-activity.drawio файлы](diagrams/03-activity.drawio)
+![Әрекеттер диаграммасы](diagrams/03-activity.png)
 
 ### 4. Тізбектілік диаграммасы (Sequence Diagram)
 
 Клиент, веб-сервис және жүйенің басқа компоненттері арасындағы хабарламалар мен өзара әрекеттесу ретін көрсетеді.
 
-![Тізбектілік диаграммасы](https://raw.githubusercontent.com/Ayazhan514/intelligent-quest-room-service/main/diagrams/04-sequence.png)
-
-[Өңделетін 04-sequence.drawio файлы](diagrams/04-sequence.drawio)
+![Тізбектілік диаграммасы](diagrams/04-sequence.png)
 
 ## Репозиторий құрылымы
 
