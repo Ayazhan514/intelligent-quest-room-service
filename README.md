@@ -86,6 +86,18 @@
 
 ![Тізбектілік диаграммасы](diagrams/04-sequence.png)
 
+## Деректер қорының ER диаграммасы
+
+Төменде веб-сервистің деректер қорының құрылымы мен кестелер арасындағы байланыстарды сипаттайтын ER-диаграмма берілген. Диаграмма жүйенің негізгі деректерін, кестелердің атрибуттарын, бастапқы және сыртқы кілттерін көрсетеді. Диаграмма PNG форматында ұсынылған, ал `.drawio` файлы diagrams.net сервисінде өңдеуге арналған.
+
+### 5. Деректер қорының ER диаграммасы (Entity Relationship Diagram)
+
+Квест-бөлмелердің жұмысын автоматтандыруға арналған интеллектуалды веб-сервистің деректер қоры тоғыз негізгі кестеден тұрады: пайдаланушылар, квест-бөлмелер, уақыт кестесі, брондаулар, төлемдер, пікірлер, хабарландырулар, ұсынымдар және брондау тарихы.
+
+[ER диаграммасын көру (PNG)](https://github.com/Ayazhan514/intelligent-quest-room-service/blob/main/db/diagrams/05-er-diagram.png) ([image](https://github.com/Ayazhan514/intelligent-quest-room-service/raw/main/db/diagrams/05-er-diagram.png))
+
+[Өңделетін 05-er-diagram.drawio файлы](https://github.com/Ayazhan514/intelligent-quest-room-service/blob/main/db/diagrams/05-er-diagram.drawio)
+
 ## Репозиторий құрылымы
 
 ```text
