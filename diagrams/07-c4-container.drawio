@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-06T16:50:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="07-c4-container" name="07 C4 Container">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="07. C4 Container Diagram – Жүйенің ішкі құрылымы мен компоненттері" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#073B70;strokeColor=#073B70;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="220" y="15" width="1110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Клиент&lt;/b&gt;&lt;br&gt;(Пайдаланушы)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5F2FF;strokeColor=#2684D9;strokeWidth=2;fontColor=#102A43;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="170" width="210" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="system_boundary" value="&lt;b&gt;QuestPro веб-сервисі&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#2684D9;strokeWidth=2;dashed=1;dashPattern=8 4;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="85" width="790" height="650" as="geometry"/>
+        </mxCell>
+        <mxCell id="frontend" value="&lt;b&gt;Web Frontend&lt;/b&gt;&lt;br&gt;Пайдаланушы интерфейсі&lt;br&gt;(HTML, CSS, JavaScript)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B559B;strokeColor=#063D73;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="155" width="310" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="backend" value="&lt;b&gt;API Backend&lt;/b&gt;&lt;br&gt;Бизнес-логика&lt;br&gt;(PHP 8.0.30, Laravel)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B559B;strokeColor=#063D73;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="810" y="155" width="310" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="database" value="&lt;b&gt;Деректер қоры&lt;/b&gt;&lt;br&gt;(MariaDB 10.4.28)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B559B;strokeColor=#063D73;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="390" width="310" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="recommend" value="&lt;b&gt;Ұсынымдар модулі&lt;/b&gt;&lt;br&gt;(ЖИ алгоритмдері)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B559B;strokeColor=#063D73;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="810" y="390" width="310" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="extras" value="&lt;b&gt;Қосымша компоненттер&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Есеп және аналитика модулі&lt;br&gt;• Ұсынымдар жүйесі" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#9AA0A6;strokeWidth=2;dashed=1;fontColor=#202124;fontSize=14;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="300" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="payment" value="&lt;b&gt;Төлем жүйесі&lt;/b&gt;&lt;br&gt;(Stripe / Kaspi Pay)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF4E8;strokeColor=#4D9B79;strokeWidth=2;fontColor=#153D2D;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="140" width="280" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="notify" value="&lt;b&gt;Хабарландыру сервисі&lt;/b&gt;&lt;br&gt;(Email / SMS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8FF;strokeColor=#7A65B5;strokeWidth=2;fontColor=#2E205C;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="420" width="280" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="user_front" value="HTTP/HTTPS&lt;br&gt;(веб-сұраныстар)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="client" target="frontend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="front_api" value="HTTPS / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;startFill=1;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="frontend" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_db" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="backend" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_rec" value="Ішкі сұраныс" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;startFill=1;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="backend" target="recommend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rec_db" value="Деректерді оқу" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;startFill=1;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="recommend" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_pay" value="Төлем API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="backend" target="payment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pay_api" value="Төлем жауабы" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="payment" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="api_notify" value="Хабарлама API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="backend" target="notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="notify_api" value="Жеткізу мәртебесі" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=1;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="notify" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Контейнерлер: Frontend – интерфейс; Backend – серверлік логика; Database – тұрақты сақтау; Recommendations – ұсыныс есептеу." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D6B656;fontColor=#5F4B00;fontSize=13;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="790" width="950" height="55" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
