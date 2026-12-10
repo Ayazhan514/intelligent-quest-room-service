@@ -21,7 +21,7 @@ QuestPro клиентке квестті таңдау, бос уақытты қ�
 | Прототип | Figma |
 | Қауіпсіздік | Password hashing, RBAC, CSRF, input validation, HTTPS |
 
-**Бірыңғай дереккөз:** негізгі деректер қоры — `db/schema.sql`. ER және C4 Container диаграммалары осы SQLite 3 моделіне сәйкестендірілген. Ескі MySQL/MariaDB нұсқалары белсенді құрылымнан алынып тасталуы тиіс.
+**Бірыңғай дереккөз:** негізгі деректер қоры — `db/schema.sql`. ER және C4 Container диаграммалары осы SQLite 3 моделіне сәйкестендірілген. Ескі MySQL/MariaDB нұсқалары белсенді репозиторий құрылымынан алынып тасталды.
 
 ## Репозиторий құрылымы
 ```text
@@ -36,7 +36,7 @@ QuestPro клиентке квестті таңдау, бос уақытты қ�
 │   ├── 05-er.drawio / 05-er.png / 05-er.svg
 │   ├── 05-c4-context.drawio / 05-c4-context.png / 05-c4-context.svg
 │   ├── 05-c4-container.drawio / 05-c4-container.png / 05-c4-container.svg
-│   └── ui/ (Figma-дан экспортталған 8 PNG экран)
+│   └── ui/ (Figma экспорттары дайын болғанда қосылады)
 ├── db/ (schema.sql, queries.sql)
 ├── code/ (RecommendationStrategy.php)
 └── docs/ (tests.md, quality.md)
@@ -88,7 +88,7 @@ python -c "import sqlite3; c=sqlite3.connect('questpro.db'); c.executescript(ope
 ### Figma прототипі
 **Figma файлы:** [QuestPro](https://www.figma.com/design/BeKs92s8G6UTYzfCUyAMU7/QuestPro).
 
-8 экран: 1) Кіру; 2) Квест каталогы; 3) Квест мәліметі; 4) Күн/уақыт таңдау; 5) Брондау деректері; 6) Төлем; 7) Растау; 8) Жеке кабинет/брондаулар. PNG экспорттары `diagrams/ui/` ішіне сақталуы тиіс: `01-login.png` … `08-my-bookings.png`. Файл сілтемесі [prototype.txt](prototype.txt) ішінде берілген.
+8 экран: 1) Кіру; 2) Квест каталогы; 3) Квест мәліметі; 4) Күн/уақыт таңдау; 5) Брондау деректері; 6) Төлем; 7) Растау; 8) Жеке кабинет/брондаулар. PNG экспорттары әзірге репозиторийге енгізілген жоқ. Рұқсат берілген соң 8 экран экспортталып, `diagrams/ui/` ішіне `01-login.png` … `08-my-bookings.png` атауларымен қосылады. Файл сілтемесі [prototype.txt](prototype.txt) ішінде берілген.
 
 ### Strategy үлгісі
 [code/RecommendationStrategy.php](code/RecommendationStrategy.php) файлында `RecommendationStrategy` интерфейсі, `BudgetStrategy`, `DifficultyStrategy` және `RecommendationService` бар. Сервис таңдалған стратегияға ұсыныстарды есептеуді делегаттайды. Бұл Open/Closed Principle және Dependency Inversion Principle қағидаларын көрсетеді. Диаграмма: [02-class.drawio](diagrams/02-class.drawio).
@@ -108,4 +108,4 @@ python -c "import sqlite3; c=sqlite3.connect('questpro.db'); c.executescript(ope
 ## Шектеулер
 - Төлем шлюзі мен Email/SMS — архитектуралық интеграция нүктелері; production кілттері мен callback өңдеу конфигурацияланбаған.
 - `RecommendationStrategy.php` — Strategy үлгісінің жұмыс істейтін PHP мысалы; толық веб-қосымшаға интеграция бөлек іске асыруды қажет етеді.
-- Диаграммалардың PNG экспорты Draw.io көздері өзгерген сайын қайта жасалуы тиіс; осы жаңартуда жаңа векторлық SVG экспорттары қосылды.
+- Диаграммалардың PNG экспорты Draw.io көздері өзгерген сайын қайта жасалуы тиіс; осы жаңартуда ER, C4 Context, C4 Container және Strategy бөлігі үшін SVG визуалдары қосылды; сәйкес PNG экспорттары әлі жаңартылуы керек.
