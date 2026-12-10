@@ -144,10 +144,46 @@ ER моделі SQLite 3 схемасымен бірдей 10 кестеден �
 SQL схемасы: [db/schema.sql](db/schema.sql), сұраныстар: [db/queries.sql](db/queries.sql).
 
 ### C4 Context
-**Өңделетін файл:** [05-c4-context.drawio](diagrams/05-c4-context.drawio). PNG экспортын diagrams/05-c4-context.png атауымен қосу қажет.
+
+Төмендегі C4 Context диаграммасы GitHub README ішінде тікелей көрсетіледі. Өңделетін нұсқа: [05-c4-context.drawio](diagrams/05-c4-context.drawio).
+
+```mermaid
+flowchart LR
+    client["Клиент<br/>Квест таңдау, бос уақытты көру,<br/>брондау, төлем, пікір"]
+    admin["Әкімші / Оператор<br/>Квесттерді, бөлмелерді,<br/>кесте мен брондауды басқару"]
+    system["QuestPro<br/>Квест-бөлмелерді басқаруға<br/>арналған веб-сервис"]
+    payment["Сыртқы төлем шлюзі<br/>Төлемді растау және callback"]
+    notify["Email / SMS сервисі<br/>Растау және еске салу"]
+
+    client -->|"HTTPS · каталог, брондау, төлем"| system
+    admin -->|"HTTPS · басқару сұраныстары"| system
+    system -->|"HTTPS API · төлем сұрауы / callback"| payment
+    system -->|"HTTPS API · хабарлама жіберу"| notify
+```
 
 ### C4 Container
-**Өңделетін файл:** [05-c4-container.drawio](diagrams/05-c4-container.drawio). Контейнердегі ДҚБЖ SQLite 3 және schema.sql-мен бірдей. PNG экспортын diagrams/05-c4-container.png атауымен қосу қажет.
+
+Төмендегі C4 Container диаграммасы GitHub README ішінде тікелей көрсетіледі. Өңделетін нұсқа: [05-c4-container.drawio](diagrams/05-c4-container.drawio).
+
+```mermaid
+flowchart LR
+    browser["Web Browser<br/>HTML5 · CSS3 · JavaScript<br/>Client + Admin UI"]
+
+    subgraph questpro["QUESTPRO SYSTEM"]
+        app["PHP Web Application<br/>PHP 8.x · Apache (XAMPP)<br/>Authentication · RBAC<br/>Quest / Room Management<br/>Availability · Booking · Payment orchestration<br/>Reviews · Reporting · Recommendation Strategy"]
+        db[("SQLite 3 Database<br/>roles · users · quests · rooms · time_slots<br/>bookings · payments · reviews<br/>equipment · room_equipment<br/>PK / FK / UNIQUE / CHECK")]
+    end
+
+    pay["Payment Provider<br/>External HTTPS API"]
+    mail["Email / SMS Provider<br/>External HTTPS API"]
+
+    browser -->|"HTTPS · form / JSON"| app
+    app -->|"PDO · SQL"| db
+    app -->|"HTTPS API · payment request / callback"| pay
+    app -->|"HTTPS API · notification"| mail
+```
+
+Контейнердегі ДҚБЖ — SQLite 3; кестелер тізімі db/schema.sql схемасымен сәйкес келеді.
 
 ### SQLite іске қосу
 Python орнатылған ортада:
