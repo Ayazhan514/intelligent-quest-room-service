@@ -1,215 +1,209 @@
 # QuestPro — квест-бөлмелердің жұмысын автоматтандыруға арналған интеллектуалды веб-сервис
 
-**Дипломдық жоба тақырыбы:** «Квест-бөлмелердің жұмысын автоматтандыруға арналған интеллектуалды веб-сервисті әзірлеу».
+**Дипломдық жоба тақырыбы:** «Квест-бөлмелердің жұмысын автоматтандыру үшін интеллектуалды веб-сервисті әзірлеу».
 
-## Жоба мақсаты
-QuestPro квест-бөлмелердің жұмыс үдерістерін бір веб-сервиске біріктіреді. Клиент квест каталогын қарайды, бос уақытты таңдайды, брондау мен төлем жасайды және пікір қалдырады. Әкімші/оператор квесттерді, бөлмелерді, жабдықты, кестені және брондауларды басқарады.
+QuestPro квест-бөлмелердің негізгі операцияларын бір веб-сервиске біріктіруге арналған жобалық шешім. Клиент квест каталогын қарайды, бос уақытты таңдайды, брондау жасайды, төлем мәртебесін бақылайды және пікір қалдырады. Әкімші мен оператор квесттерді, бөлмелерді, жабдықты, уақыт кестесін және брондауларды басқарады.
 
-## Рөлдер
-- **Клиент:** квестті таңдау, уақыт слоттарын көру, брондау, төлем және пікір.
-- **Әкімші:** пайдаланушылар мен рөлдерді, квесттерді, бөлмелерді, жабдықты және есептерді басқару.
-- **Оператор:** брондауларды тексеру, растау/болдырмау және кестені бақылау.
+> **Жобаның мәртебесі:** репозиторийде дипломдық жобаның жобалау артефактілері, ER және C4 архитектурасы, SQLite схемасы, SQL сұраныстары, Strategy үлгісінің PHP қаңқасы, тест-кейстер және қауіпсіздік талаптары сақталған. Төлем провайдері мен Email/SMS нақты интеграциялары архитектуралық нүктелер ретінде сипатталған; production интеграциясы іске қосылды деп есептелмейді.
 
-## Архитектура және технологиялар
-- Web UI: HTML5, CSS3, JavaScript.
-- Серверлік қабат: PHP 8.x, Apache (XAMPP), PDO prepared statements.
-- Деректер қоры: **SQLite 3** (db/schema.sql).
-- Сыртқы интеграциялар: төлем шлюзі және Email/SMS сервисі — архитектуралық интеграция нүктелері; нақты провайдер конфигурациясы бөлек орындалады.
-- Қауіпсіздік: password hashing, серверлік RBAC, CSRF қорғанысы, input validation, HTTPS.
+## Мазмұны
+- [Мақсат және рөлдер](#мақсат-және-рөлдер)
+- [Технологиялар](#технологиялар)
+- [Репозиторий құрылымы](#репозиторий-құрылымы)
+- [1–4-жұмыстар: UML](#1–4-жұмыстар-uml-диаграммалары)
+- [5-жұмыс: деректер қоры және архитектура](#5-жұмыс-деректер-қоры-және-архитектура)
+- [6-жұмыс: интерфейс, жобалау үлгісі және сапа](#6-жұмыс-интерфейс-жобалау-үлгісі-және-сапа)
+- [Жергілікті тексеру](#жергілікті-тексеру)
+- [Шектеулер және келесі қадамдар](#шектеулер-және-келесі-қадамдар)
+
+## Мақсат және рөлдер
+
+**Мақсаты:** квест-бөлмелерді брондау және басқару процестерін цифрландыру, қолмен орындалатын операцияларды азайту, кесте мен төлем мәртебесінің дұрыстығын бақылау.
+
+| Рөл | Негізгі мүмкіндіктер |
+|---|---|
+| Клиент | Тіркелу/кіру, квесттерді қарау және сүзу, бос уақытты таңдау, брондау, төлем, пікір |
+| Әкімші | Пайдаланушылар мен рөлдерді, квесттерді, бөлмелерді, жабдықты, есептерді басқару |
+| Оператор | Брондауларды тексеру, растау/болдырмау, кестені бақылау |
+
+## Технологиялар
+
+| Қабат | Технология |
+|---|---|
+| Клиент интерфейсі | HTML5, CSS3, JavaScript |
+| Сервер | PHP 8.x, Apache (XAMPP), PDO |
+| Деректер қоры | SQLite 3 |
+| Диаграммалар | diagrams.net / draw.io, Mermaid |
+| Прототип | Figma |
+| Қауіпсіздік тәсілдері | Password hashing, серверлік RBAC, CSRF қорғанысы, input validation, HTTPS |
+
+**Маңызды:** контейнер диаграммасындағы және README-дегі деректер қоры — SQLite 3; ол `db/schema.sql` файлындағы ДҚБЖ-мен бірдей.
 
 ## Репозиторий құрылымы
+
 ```text
 .
 ├── README.md
 ├── prototype.txt
 ├── diagrams/
-│   ├── 01-usecase.drawio / 01-usecase.png
-│   ├── 02-class.drawio / 02-class.png
-│   ├── 03-activity.drawio / 03-activity.png
-│   ├── 04-sequence.drawio / 04-sequence.png
+│   ├── 01-usecase.drawio
+│   ├── 01-usecase.png
+│   ├── 02-class.drawio
+│   ├── 02-class.png
+│   ├── 03-activity.drawio
+│   ├── 03-activity.png
+│   ├── 04-sequence.drawio
+│   ├── 04-sequence.png
 │   ├── 05-er.drawio
+│   ├── 05-er.png
 │   ├── 05-c4-context.drawio
+│   ├── 05-c4-context.png
 │   ├── 05-c4-container.drawio
-│   └── ui/ (Figma PNG экспорттары)
-├── db/schema.sql
-├── db/queries.sql
-├── code/RecommendationStrategy.php
-└── docs/tests.md, docs/quality.md
+│   ├── 05-c4-container.png
+│   └── ui/                 # Figma экрандарының PNG экспорттары
+├── db/
+│   ├── schema.sql
+│   └── queries.sql
+├── code/
+│   └── RecommendationStrategy.php
+└── docs/
+    ├── tests.md
+    └── quality.md
 ```
 
 ## 1–4-жұмыстар: UML диаграммалары
-### Use Case
+
+### 1. Use Case диаграммасы
 ![Use Case](diagrams/01-usecase.png)
-### Class Diagram
-![Class](diagrams/02-class.png)
-### Activity Diagram
-![Activity](diagrams/03-activity.png)
-### Sequence Diagram
-![Sequence](diagrams/04-sequence.png)
 
-## 5-жұмыс: деректер қоры және C4 архитектурасы
+Өңделетін файл: [01-usecase.drawio](diagrams/01-usecase.drawio).
 
-### ER диаграммасы
-Төмендегі ER диаграммасы GitHub README ішінде тікелей көрсетіледі. Диаграмманың өңделетін нұсқасы: [05-er.drawio](diagrams/05-er.drawio).
+### 2. Class диаграммасы
+![Class Diagram](diagrams/02-class.png)
 
-```mermaid
-erDiagram
-    ROLES ||--o{ USERS : "бір рөлде көп пайдаланушы"
-    QUESTS ||--o{ ROOMS : "квестке тиесілі бөлмелер"
-    ROOMS ||--o{ TIME_SLOTS : "бөлменің уақыт слоттары"
-    USERS ||--o{ BOOKINGS : "пайдаланушы брондайды"
-    TIME_SLOTS ||--o{ BOOKINGS : "слотқа брондаулар"
-    BOOKINGS ||--o{ PAYMENTS : "төлем әрекеттері"
-    BOOKINGS ||--o| REVIEWS : "бір брондауға 0 не 1 пікір"
-    ROOMS ||--o{ ROOM_EQUIPMENT : "бөлме жабдығы"
-    EQUIPMENT ||--o{ ROOM_EQUIPMENT : "жабдықтың бөлмелерге тіркелуі"
+Өңделетін файл: [02-class.drawio](diagrams/02-class.drawio). 6-жұмыс аясында Strategy үлгісінің интерфейсі мен іске асырушы кластарын осы диаграммада көрсету қажет.
 
-    ROLES {
-        INTEGER id PK
-        TEXT name UK
-        TEXT description
-    }
-    USERS {
-        INTEGER id PK
-        INTEGER role_id FK
-        TEXT full_name
-        TEXT email UK
-        TEXT password_hash
-        TEXT phone
-        TEXT created_at
-    }
-    QUESTS {
-        INTEGER id PK
-        TEXT title
-        TEXT description
-        TEXT difficulty
-        INTEGER duration_minutes
-        INTEGER min_players
-        INTEGER max_players
-        NUMERIC price
-        TEXT status
-    }
-    ROOMS {
-        INTEGER id PK
-        INTEGER quest_id FK
-        TEXT name
-        INTEGER capacity
-        TEXT status
-    }
-    TIME_SLOTS {
-        INTEGER id PK
-        INTEGER room_id FK
-        TEXT start_time
-        TEXT end_time
-        TEXT status
-    }
-    BOOKINGS {
-        INTEGER id PK
-        INTEGER user_id FK
-        INTEGER time_slot_id FK
-        INTEGER player_count
-        NUMERIC total_price
-        TEXT status
-        TEXT created_at
-    }
-    PAYMENTS {
-        INTEGER id PK
-        INTEGER booking_id FK
-        NUMERIC amount
-        TEXT payment_method
-        TEXT payment_status
-        TEXT paid_at
-    }
-    REVIEWS {
-        INTEGER id PK
-        INTEGER booking_id FK, UK
-        INTEGER rating
-        TEXT comment
-        TEXT created_at
-    }
-    EQUIPMENT {
-        INTEGER id PK
-        TEXT name UK
-        TEXT description
-    }
-    ROOM_EQUIPMENT {
-        INTEGER room_id PK, FK
-        INTEGER equipment_id PK, FK
-        INTEGER quantity
-    }
-```
+### 3. Activity диаграммасы
+![Activity Diagram](diagrams/03-activity.png)
 
-ER моделі SQLite 3 схемасымен бірдей 10 кестеден тұрады: roles, users, quests, rooms, time_slots, bookings, payments, reviews, equipment, room_equipment. PK — бастапқы кілт, FK — сыртқы кілт, UK — UNIQUE шектеуі. ROOMS пен EQUIPMENT арасындағы M:N байланысы ROOM_EQUIPMENT аралық кестесі арқылы іске асады.
+Өңделетін файл: [03-activity.drawio](diagrams/03-activity.drawio).
 
-SQL схемасы: [db/schema.sql](db/schema.sql), сұраныстар: [db/queries.sql](db/queries.sql).
+### 4. Sequence диаграммасы
+![Sequence Diagram](diagrams/04-sequence.png)
 
-### C4 Context
+Өңделетін файл: [04-sequence.drawio](diagrams/04-sequence.drawio).
 
-Төмендегі C4 Context диаграммасы GitHub README ішінде тікелей көрсетіледі. Өңделетін нұсқа: [05-c4-context.drawio](diagrams/05-c4-context.drawio).
+## 5-жұмыс: деректер қоры және архитектура
 
-```mermaid
-flowchart LR
-    client["Клиент<br/>Квест таңдау, бос уақытты көру,<br/>брондау, төлем, пікір"]
-    admin["Әкімші / Оператор<br/>Квесттерді, бөлмелерді,<br/>кесте мен брондауды басқару"]
-    system["QuestPro<br/>Квест-бөлмелерді басқаруға<br/>арналған веб-сервис"]
-    payment["Сыртқы төлем шлюзі<br/>Төлемді растау және callback"]
-    notify["Email / SMS сервисі<br/>Растау және еске салу"]
+### 5.1 ER диаграммасы
 
-    client -->|"HTTPS · каталог, брондау, төлем"| system
-    admin -->|"HTTPS · басқару сұраныстары"| system
-    system -->|"HTTPS API · төлем сұрауы / callback"| payment
-    system -->|"HTTPS API · хабарлама жіберу"| notify
-```
+![QuestPro ER Diagram](diagrams/05-er.png)
 
-### C4 Container
+Өңделетін файл: [05-er.drawio](diagrams/05-er.drawio).
 
-Төмендегі C4 Container диаграммасы GitHub README ішінде тікелей көрсетіледі. Өңделетін нұсқа: [05-c4-container.drawio](diagrams/05-c4-container.drawio).
+ER моделі SQLite 3 схемасымен бірдей **10 кестеден** тұрады:
 
-```mermaid
-flowchart LR
-    browser["Web Browser<br/>HTML5 · CSS3 · JavaScript<br/>Client + Admin UI"]
+1. `roles` — жүйедегі рөлдер;
+2. `users` — пайдаланушылар;
+3. `quests` — квесттер;
+4. `rooms` — квест бөлмелері;
+5. `time_slots` — бөлмелердің уақыт слоттары;
+6. `bookings` — брондаулар;
+7. `payments` — төлем әрекеттері;
+8. `reviews` — брондаудан кейінгі пікір;
+9. `equipment` — жабдықтар;
+10. `room_equipment` — бөлме мен жабдық арасындағы аралық кесте.
 
-    subgraph questpro["QUESTPRO SYSTEM"]
-        app["PHP Web Application<br/>PHP 8.x · Apache (XAMPP)<br/>Authentication · RBAC<br/>Quest / Room Management<br/>Availability · Booking · Payment orchestration<br/>Reviews · Reporting · Recommendation Strategy"]
-        db[("SQLite 3 Database<br/>roles · users · quests · rooms · time_slots<br/>bookings · payments · reviews<br/>equipment · room_equipment<br/>PK / FK / UNIQUE / CHECK")]
-    end
+**Кілттер мен байланыстар:** әр кестеде PK бар; тәуелді кестелерде FK қолданылады. Негізгі байланыстар: `roles 1:N users`, `quests 1:N rooms`, `rooms 1:N time_slots`, `users 1:N bookings`, `time_slots 1:N bookings`, `bookings 1:N payments`, `bookings 1:0..1 reviews`. `rooms` пен `equipment` арасындағы M:N байланысы `room_equipment` арқылы шешілген.
 
-    pay["Payment Provider<br/>External HTTPS API"]
-    mail["Email / SMS Provider<br/>External HTTPS API"]
+**3NF:** бір өрісте бір ғана мән сақталады; пайдаланушының аты, квест атауы сияқты сипаттамалар брондау кестесінде қайталанбайды — тиісті `user_id`, `time_slot_id` сыртқы кілттері пайдаланылады. `room_equipment` құрама бастапқы кілті екі сыртқы кілттен тұрады.
 
-    browser -->|"HTTPS · form / JSON"| app
-    app -->|"PDO · SQL"| db
-    app -->|"HTTPS API · payment request / callback"| pay
-    app -->|"HTTPS API · notification"| mail
-```
+### 5.2 SQL файлдары
 
-Контейнердегі ДҚБЖ — SQLite 3; кестелер тізімі db/schema.sql схемасымен сәйкес келеді.
+- [db/schema.sql](db/schema.sql) — 10 кестені, PK/FK, NOT NULL, UNIQUE, CHECK шектеулерін, индекстерді және әр кестеге кемінде 5 тест жазбасын құрады.
+- [db/queries.sql](db/queries.sql) — негізгі прецеденттерге арналған SQL сұраныстары. JOIN және GROUP BY қолданылған сұраныстар бар.
 
-### SQLite іске қосу
-Python орнатылған ортада:
+### 5.3 C4 Context
+
+![C4 Context](diagrams/05-c4-context.png)
+
+Өңделетін файл: [05-c4-context.drawio](diagrams/05-c4-context.drawio).
+
+Контекст диаграммасында Клиент, Әкімші/Оператор, QuestPro жүйесі және екі сыртқы жүйе — төлем шлюзі мен Email/SMS сервисі көрсетілген. Байланыстар HTTPS және сыртқы API арқылы сипатталған.
+
+### 5.4 C4 Container
+
+![C4 Container](diagrams/05-c4-container.png)
+
+Өңделетін файл: [05-c4-container.drawio](diagrams/05-c4-container.drawio).
+
+Жүйе құрамындағы негізгі контейнерлер:
+1. **Web Browser** — HTML5, CSS3, JavaScript клиент интерфейсі;
+2. **PHP Web Application** — PHP 8.x және Apache серверлік логикасы;
+3. **SQLite 3 Database** — деректерді сақтау қабаты.
+
+Протоколдар: Browser → PHP — HTTPS/form/JSON; PHP → SQLite — PDO/SQL; сыртқы сервистерге — HTTPS API.
+
+### 5.5 SQL іске қосу және тексеру
+
+Python орнатылған ортада репозиторийдің түбірінен:
+
 ```bash
 python -c "import sqlite3; c=sqlite3.connect('questpro.db'); c.executescript(open('db/schema.sql', encoding='utf-8').read()); print(c.execute(\"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\").fetchall()); c.close()"
 ```
-SQLite CLI арқылы сұраныстарды орындау:
+
+Нәтижесінде 10 кесте тізімі шығуы керек. `schema.sql` тест деректерін де қосады, сондықтан оны бос деректер қорында бір рет орындаңыз.
+
+SQL сұраныстарын SQLite CLI арқылы орындау:
+
 ```bash
 sqlite3 questpro.db < db/queries.sql
 ```
-schema.sql тест деректерін де қосады; оны бос деректер қорында бір рет орындаңыз.
 
-## 6-жұмыс: интерфейс және Figma
-**Figma:** [QuestPro — Әкімші және клиент интерфейстері](https://www.figma.com/design/BeKs92s8G6UTYzfCUyAMU7/QuestPro-%E2%80%94-%D3%98%D0%BA%D1%96%D0%BC%D1%88%D1%96-%D0%B6%D3%99%D0%BD%D0%B5-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D1%80%D1%96?node-id=0-1&p=f&t=9zNFGUreanmszYvp-0)
+## 6-жұмыс: интерфейс, жобалау үлгісі және сапа
 
-Figma ішінде Anyone with the link can view рұқсатын тексеріңіз. Экран PNG экспорттары diagrams/ui/ ішіне орналастырылуы тиіс; бұл экспорттар репозиторийге әлі қосылған жоқ.
+### 6.1 Figma прототипі
 
-## Жобалау үлгісі және SOLID
-Квест ұсынымдарын есептеу үшін Strategy үлгісі таңдалды. RecommendationStrategy интерфейсін BudgetStrategy және DifficultyStrategy іске асырады; RecommendationService алгоритмді ауыстыра алады. Бұл Open/Closed және Dependency Inversion қағидаларын қолдайды. Код: [code/RecommendationStrategy.php](code/RecommendationStrategy.php).
+**Figma файлы:** [QuestPro — Әкімші және клиент интерфейстері](https://www.figma.com/design/BeKs92s8G6UTYzfCUyAMU7/QuestPro-%E2%80%94-%D3%98%D0%BA%D1%96%D0%BC%D1%88%D1%96-%D0%B6%D3%99%D0%BD%D0%B5-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D1%80%D1%96?node-id=0-1).
 
-## Тестілеу және сапа
-- [Тест-кейстер](docs/tests.md) — 15 тест, оның ішінде теріс сценарийлер.
-- [Сапа және қауіпсіздік](docs/quality.md) — STRIDE қауіптері, қорғаныс шаралары және өлшенетін өнімділік талаптары.
+Прототипте кемінде 8 экран болуы керек және негізгі клиент сценарийі басылып өтуі тиіс: Кіру → Каталог → Квест мәліметі → Күн/уақыт таңдау → Брондау деректері → Төлем → Растау → Жеке кабинет/брондаулар.
 
-## Диаграммаларды өңдеу
-.drawio файлдарын [diagrams.net](https://app.diagrams.net/) арқылы ашуға болады. PNG нұсқаларын экспорттап, diagrams/ ішіндегі тиісті файлдарды жаңартыңыз.
+Дизайн жүйесі барлық экранда бірдей түстер палитрасын, типографиканы, батырмаларды, енгізу өрістерін және карточкаларды қолдануы керек.
 
-## Жоба мәртебесі
-Бұл репозиторий жобалау артефактілерін, деректер моделін, SQL сұраныстарын, қауіпсіздік және тестілеу құжаттамасын қамтиды. Нақты төлем провайдері, Email/SMS интеграциясы және production deploy конфигурациясы іске қосылған деп есептелмейді; оларды іске асыру бөлек орындалады.
+PNG экспорттарын `diagrams/ui/` ішіне `01-login.png`, `02-catalog.png`, `03-quest-details.png`, `04-slot-selection.png`, `05-booking.png`, `06-payment.png`, `07-confirmation.png`, `08-my-bookings.png` атауларымен сақтау керек. Figma сілтемесі [prototype.txt](prototype.txt) ішінде берілген. Figma файлының бөлісу параметрі **Anyone with the link can view** болуы тиіс.
+
+### 6.2 Жобалау үлгісі: Strategy
+
+Квест ұсыну алгоритмі пайдаланушы талғамына қарай өзгеруі мүмкін. `RecommendationStrategy` ортақ интерфейсін `BudgetStrategy` және `DifficultyStrategy` іске асырады, ал `RecommendationService` таңдалған стратегияға делегаттайды. Осылайша жаңа ұсыныс алгоритмін қосқанда негізгі сервистің кодын өзгертудің қажеті жоқ.
+
+- Код қаңқасы: [code/RecommendationStrategy.php](code/RecommendationStrategy.php).
+- Диаграмма: [02-class.drawio](diagrams/02-class.drawio).
+- SOLID: Open/Closed Principle және Dependency Inversion Principle.
+
+### 6.3 Тест-кейстер
+
+[docs/tests.md](docs/tests.md) файлында 15 тест-кейс берілген: кіру, тіркелу, каталог, сүзгі, бос слоттарды қарау, брондау, төлем, пікір және әкімші рұқсаттары. Теріс сценарийлер бос өріс, қате деректер, бос емес слот, рұқсатсыз әкімші URL-і және қайталанған пікірді қамтиды.
+
+### 6.4 Қауіпсіздік және өнімділік
+
+[docs/quality.md](docs/quality.md) құжатында STRIDE санаттары бойынша қауіптер мен қорғаныс шаралары, Strategy/SOLID түсіндірмесі және өлшенетін өнімділік талаптары берілген. Негізгі талаптар:
+- қалыпты жүктемеде сұраныстардың 95-процентиль жауап уақыты 2 секундтан аспайды;
+- каталогтың алғашқы беті 1.5 секунд ішінде ашылады;
+- 10 000 брондау жазбасында іздеу 500 мс-тан аспайды.
+
+## Жергілікті тексеру
+
+1. Репозиторийді клондаңыз.
+2. SQLite 3 немесе Python 3 орнатыңыз.
+3. `db/schema.sql` файлын бос деректер қорында орындаңыз.
+4. 10 кесте құрылғанын және әр кестеде тест деректері барын тексеріңіз.
+5. `db/queries.sql` ішіндегі сұраныстарды кезекпен орындаңыз.
+6. Диаграммаларды diagrams.net арқылы ашып, PNG экспорттарының README-де көрінетінін тексеріңіз.
+7. Figma прототипін ашып, негізгі сценарийдегі барлық батырмаларды басып өтіңіз.
+8. [docs/tests.md](docs/tests.md) тест-кейстерін және [docs/quality.md](docs/quality.md) қауіпсіздік талаптарын қарап шығыңыз.
+
+## Шектеулер және келесі қадамдар
+
+- Төлем шлюзі мен Email/SMS — жобалық интеграция нүктелері; нақты провайдер кілттері мен callback өңдеу production деңгейінде конфигурациялануы керек.
+- `RecommendationStrategy.php` — жобалау үлгісінің PHP қаңқасы; толық веб-қосымшаға интеграциялау кейінгі іске асыру кезеңінде орындалады.
+- Figma PNG экспорттары репозиторийге енгізілгеннен кейін `diagrams/ui/` ішіндегі файл атауларын README және тест-кейстердегі экран атауларымен сәйкестендіру қажет.
