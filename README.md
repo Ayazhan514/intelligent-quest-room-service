@@ -55,12 +55,12 @@ QuestPro квест-бөлмелердің негізгі операциялар
 │   ├── 04-sequence.drawio
 │   ├── 04-sequence.png
 │   ├── 05-er.drawio
-│   ├── 05-er.png
+│   ├── 05-er.png (ескі экспорт)\n│   ├── 05-er.svg (жаңартылған көрнекі нұсқа)
 │   ├── 05-c4-context.drawio
-│   ├── 05-c4-context.png
+│   ├── 05-c4-context.png (ескі экспорт)\n│   ├── 05-c4-context.svg
 │   ├── 05-c4-container.drawio
-│   ├── 05-c4-container.png
-│   └── ui/                 # Figma экрандарының PNG экспорттары
+│   ├── 05-c4-container.png (ескі экспорт)\n│   ├── 05-c4-container.svg
+│   ├── 02-class-strategy.svg\n│   └── ui/                 # Figma экрандарының PNG экспорттары (Figma редакциясы қажет)
 ├── db/
 │   ├── schema.sql
 │   └── queries.sql
@@ -79,7 +79,7 @@ QuestPro квест-бөлмелердің негізгі операциялар
 Өңделетін файл: [01-usecase.drawio](diagrams/01-usecase.drawio).
 
 ### 2. Class диаграммасы
-![Class Diagram](diagrams/02-class.png)
+![Class Diagram](diagrams/02-class-strategy.svg)\n\n[Strategy үлгісі бар Class диаграммасы](diagrams/02-class-strategy.svg).
 
 Өңделетін файл: [02-class.drawio](diagrams/02-class.drawio). 6-жұмыс аясында Strategy үлгісінің интерфейсі мен іске асырушы кластарын осы диаграммада көрсету қажет.
 
@@ -97,7 +97,7 @@ QuestPro квест-бөлмелердің негізгі операциялар
 
 ### 5.1 ER диаграммасы
 
-![QuestPro ER Diagram](diagrams/05-er.png)
+![QuestPro ER Diagram](diagrams/05-er.svg)\n\n[ER диаграммасын SVG форматында ашу](diagrams/05-er.svg) — жаңартылған көрнекі экспорт.
 
 Өңделетін файл: [05-er.drawio](diagrams/05-er.drawio).
 
@@ -125,7 +125,7 @@ ER моделі SQLite 3 схемасымен бірдей **10 кестеден
 
 ### 5.3 C4 Context
 
-![C4 Context](diagrams/05-c4-context.png)
+![C4 Context](diagrams/05-c4-context.svg)
 
 Өңделетін файл: [05-c4-context.drawio](diagrams/05-c4-context.drawio).
 
@@ -133,7 +133,7 @@ ER моделі SQLite 3 схемасымен бірдей **10 кестеден
 
 ### 5.4 C4 Container
 
-![C4 Container](diagrams/05-c4-container.png)
+![C4 Container](diagrams/05-c4-container.svg)
 
 Өңделетін файл: [05-c4-container.drawio](diagrams/05-c4-container.drawio).
 
@@ -206,4 +206,4 @@ PNG экспорттарын `diagrams/ui/` ішіне `01-login.png`, `02-catal
 
 - Төлем шлюзі мен Email/SMS — жобалық интеграция нүктелері; нақты провайдер кілттері мен callback өңдеу production деңгейінде конфигурациялануы керек.
 - `RecommendationStrategy.php` — жобалау үлгісінің PHP қаңқасы; толық веб-қосымшаға интеграциялау кейінгі іске асыру кезеңінде орындалады.
-- Figma PNG экспорттары репозиторийге енгізілгеннен кейін `diagrams/ui/` ішіндегі файл атауларын README және тест-кейстердегі экран атауларымен сәйкестендіру қажет.
+- Figma прототипінің 8 экраны мен PNG экспорттары әлі енгізілген жоқ: қолданыстағы Figma файлына редакциялау рұқсаты қажет. Рұқсат берілгеннен кейін экрандарды жасап, `diagrams/ui/` ішіне экспорттау керек.
