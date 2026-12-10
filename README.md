@@ -48,12 +48,100 @@ QuestPro квест-бөлмелердің жұмыс үдерістерін б�
 ![Sequence](diagrams/04-sequence.png)
 
 ## 5-жұмыс: деректер қоры және C4 архитектурасы
+
 ### ER диаграммасы
-**Өңделетін ER диаграммасы:** [05-er.drawio](diagrams/05-er.drawio). PNG экспортын diagrams/05-er.png атауымен қосу қажет.
+Төмендегі ER диаграммасы GitHub README ішінде тікелей көрсетіледі. Диаграмманың өңделетін нұсқасы: [05-er.drawio](diagrams/05-er.drawio).
 
-ER моделі 10 кестеден тұрады: roles, users, quests, rooms, time_slots, bookings, payments, reviews, equipment, room_equipment. M:N байланыс room_equipment аралық кестесімен шешіледі. PK/FK, UNIQUE және CHECK шектеулері деректер тұтастығын қамтамасыз етеді.
+```mermaid
+erDiagram
+    ROLES ||--o{ USERS : "бір рөлде көп пайдаланушы"
+    QUESTS ||--o{ ROOMS : "квестке тиесілі бөлмелер"
+    ROOMS ||--o{ TIME_SLOTS : "бөлменің уақыт слоттары"
+    USERS ||--o{ BOOKINGS : "пайдаланушы брондайды"
+    TIME_SLOTS ||--o{ BOOKINGS : "слотқа брондаулар"
+    BOOKINGS ||--o{ PAYMENTS : "төлем әрекеттері"
+    BOOKINGS ||--o| REVIEWS : "бір брондауға 0 не 1 пікір"
+    ROOMS ||--o{ ROOM_EQUIPMENT : "бөлме жабдығы"
+    EQUIPMENT ||--o{ ROOM_EQUIPMENT : "жабдықтың бөлмелерге тіркелуі"
 
-Өңделетін файл: [05-er.drawio](diagrams/05-er.drawio). SQL схемасы: [db/schema.sql](db/schema.sql), сұраныстар: [db/queries.sql](db/queries.sql).
+    ROLES {
+        INTEGER id PK
+        TEXT name UK
+        TEXT description
+    }
+    USERS {
+        INTEGER id PK
+        INTEGER role_id FK
+        TEXT full_name
+        TEXT email UK
+        TEXT password_hash
+        TEXT phone
+        TEXT created_at
+    }
+    QUESTS {
+        INTEGER id PK
+        TEXT title
+        TEXT description
+        TEXT difficulty
+        INTEGER duration_minutes
+        INTEGER min_players
+        INTEGER max_players
+        NUMERIC price
+        TEXT status
+    }
+    ROOMS {
+        INTEGER id PK
+        INTEGER quest_id FK
+        TEXT name
+        INTEGER capacity
+        TEXT status
+    }
+    TIME_SLOTS {
+        INTEGER id PK
+        INTEGER room_id FK
+        TEXT start_time
+        TEXT end_time
+        TEXT status
+    }
+    BOOKINGS {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER time_slot_id FK
+        INTEGER player_count
+        NUMERIC total_price
+        TEXT status
+        TEXT created_at
+    }
+    PAYMENTS {
+        INTEGER id PK
+        INTEGER booking_id FK
+        NUMERIC amount
+        TEXT payment_method
+        TEXT payment_status
+        TEXT paid_at
+    }
+    REVIEWS {
+        INTEGER id PK
+        INTEGER booking_id FK, UK
+        INTEGER rating
+        TEXT comment
+        TEXT created_at
+    }
+    EQUIPMENT {
+        INTEGER id PK
+        TEXT name UK
+        TEXT description
+    }
+    ROOM_EQUIPMENT {
+        INTEGER room_id PK, FK
+        INTEGER equipment_id PK, FK
+        INTEGER quantity
+    }
+```
+
+ER моделі SQLite 3 схемасымен бірдей 10 кестеден тұрады: roles, users, quests, rooms, time_slots, bookings, payments, reviews, equipment, room_equipment. PK — бастапқы кілт, FK — сыртқы кілт, UK — UNIQUE шектеуі. ROOMS пен EQUIPMENT арасындағы M:N байланысы ROOM_EQUIPMENT аралық кестесі арқылы іске асады.
+
+SQL схемасы: [db/schema.sql](db/schema.sql), сұраныстар: [db/queries.sql](db/queries.sql).
 
 ### C4 Context
 **Өңделетін файл:** [05-c4-context.drawio](diagrams/05-c4-context.drawio). PNG экспортын diagrams/05-c4-context.png атауымен қосу қажет.
