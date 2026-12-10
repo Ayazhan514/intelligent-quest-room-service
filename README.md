@@ -49,19 +49,17 @@ QuestPro квест-бөлмелердің жұмыс үдерістерін б�
 
 ## 5-жұмыс: деректер қоры және C4 архитектурасы
 ### ER диаграммасы
-![ER](diagrams/05-er.png)
+**Өңделетін ER диаграммасы:** [05-er.drawio](diagrams/05-er.drawio). PNG экспортын diagrams/05-er.png атауымен қосу қажет.
 
 ER моделі 10 кестеден тұрады: roles, users, quests, rooms, time_slots, bookings, payments, reviews, equipment, room_equipment. M:N байланыс room_equipment аралық кестесімен шешіледі. PK/FK, UNIQUE және CHECK шектеулері деректер тұтастығын қамтамасыз етеді.
 
 Өңделетін файл: [05-er.drawio](diagrams/05-er.drawio). SQL схемасы: [db/schema.sql](db/schema.sql), сұраныстар: [db/queries.sql](db/queries.sql).
 
 ### C4 Context
-![C4 Context](diagrams/05-c4-context.png)
-Өңделетін файл: [05-c4-context.drawio](diagrams/05-c4-context.drawio).
+**Өңделетін файл:** [05-c4-context.drawio](diagrams/05-c4-context.drawio). PNG экспортын diagrams/05-c4-context.png атауымен қосу қажет.
 
 ### C4 Container
-![C4 Container](diagrams/05-c4-container.png)
-Өңделетін файл: [05-c4-container.drawio](diagrams/05-c4-container.drawio). Контейнердегі ДҚБЖ SQLite 3 және schema.sql-мен бірдей.
+**Өңделетін файл:** [05-c4-container.drawio](diagrams/05-c4-container.drawio). Контейнердегі ДҚБЖ SQLite 3 және schema.sql-мен бірдей. PNG экспортын diagrams/05-c4-container.png атауымен қосу қажет.
 
 ### SQLite іске қосу
 Python орнатылған ортада:
@@ -77,7 +75,7 @@ schema.sql тест деректерін де қосады; оны бос дер
 ## 6-жұмыс: интерфейс және Figma
 **Figma:** [QuestPro — Әкімші және клиент интерфейстері](https://www.figma.com/design/BeKs92s8G6UTYzfCUyAMU7/QuestPro-%E2%80%94-%D3%98%D0%BA%D1%96%D0%BC%D1%88%D1%96-%D0%B6%D3%99%D0%BD%D0%B5-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D1%80%D1%96?node-id=0-1&p=f&t=9zNFGUreanmszYvp-0)
 
-Figma ішінде Anyone with the link can view рұқсатын тексеріңіз. Экран PNG экспорттары diagrams/ui/ ішіне орналастырылады.
+Figma ішінде Anyone with the link can view рұқсатын тексеріңіз. Экран PNG экспорттары diagrams/ui/ ішіне орналастырылуы тиіс; бұл экспорттар репозиторийге әлі қосылған жоқ.
 
 ## Жобалау үлгісі және SOLID
 Квест ұсынымдарын есептеу үшін Strategy үлгісі таңдалды. RecommendationStrategy интерфейсін BudgetStrategy және DifficultyStrategy іске асырады; RecommendationService алгоритмді ауыстыра алады. Бұл Open/Closed және Dependency Inversion қағидаларын қолдайды. Код: [code/RecommendationStrategy.php](code/RecommendationStrategy.php).
